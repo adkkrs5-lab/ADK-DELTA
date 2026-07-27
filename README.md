@@ -510,15 +510,15 @@ FloatIcon.InputEnded:Connect(function(i)
 if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then draggingF=false end
 end)
 UserInputService.InputChanged:Connect(function(i)
-if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseMovement then
-if dragging then
-local d=i.Position-dragStart
-Main.Position=UDim2.new(startPos.X.Scale,startPos.X.Offset+d.X,startPos.Y.Scale,startPos.Y.Offset+d.Y)
-elseif draggingF then
-local d=i.Position-dragStartF
-FloatIcon.Position=UDim2.new(startPosF.X.Scale,startPosF.X.Offset+d.X,startPosF.Y.Scale,startPosF.Y.Offset+d.Y)
-end
-end
+	if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseMovement then
+		if dragging then
+			local d = i.Position - dragStart
+			Main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		elseif draggingF then
+			local d = i.Position - dragStartF
+			FloatIcon.Position = UDim2.new(startPosF.X.Scale, startPosF.X.Offset + d.X, startPosF.Y.Scale, startPosF.Y.Offset + d.Y)
+		end
+	end
 end)
 
-print("[ADK DELTA] Compacto carregado!")
+print("[ADK DELTA] Completo com Auto JJs carregado!")
