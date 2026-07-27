@@ -390,16 +390,23 @@ for _,p in ipairs(spawned)do if p then p.Transparency=platformTransparency end e
 end)
 
 Toggle2.MouseButton1Click:Connect(function()
-noclipActive=not noclipActive
-SetToggle(Toggle2,S2,noclipActive)
-if noclipActive then
-noclipConn=RunService.Stepped:Connect(function()
-local c=player.Character
-if c then for _,p in pairs(c:GetDescendants())do if p:IsA("BasePart")then p.CanCollide=false end end end
+    noclipActive = not noclipActive
+    SetToggle(Toggle2, S2, noclipActive)
+    if noclipActive then
+        noclipConn = RunService.Stepped:Connect(function()
+            local c = player.Character
+            if c then
+                for _, p in pairs(c:GetDescendants()) do
+                    if p:IsA("BasePart") then
+                        p.CanCollide = false
+                    end
+                end
+            end
+        end)
+    elseif noclipConn then
+        noclipConn:Disconnect()
+    end
 end)
-else if noclipConn then noclipConn:Disconnect()end end
-end)
-
 ToggleHitbox.MouseButton1Click:Connect(function()
 hitboxActive=not hitboxActive
 SetToggle(ToggleHitbox,SH,hitboxActive)
